@@ -3,7 +3,7 @@
  * @license
  * Copyright 2026 Arthur Hsu. Distributed under Creative Commons BY-NC-SA 4.0.
  *
- * CLI entry point for generating 徐阿舍硬筆楷書體 (ArthurHsuKai) fonts.
+ * CLI entry point for generating 徐阿舍硬筆楷書體 (ArthurHsuSkeletonKai) fonts.
  */
 
 import path from 'node:path';
