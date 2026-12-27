@@ -77,9 +77,9 @@ describe('end-to-end OTF, TTF, and WOFF2 compilation', () => {
         expect(otFont.unitsPerEm).toBe(1000);
         expect(otFont.ascender).toBe(880);
         expect(otFont.descender).toBe(-120);
-        expect(otFont.names.fontFamily.en).toBe('ArthurHsuKai');
+        expect(otFont.names.fontFamily.en).toBe('ArthurHsuSkeletonKai');
         expect(otFont.names.fontFamily['zh-TW']).toBe('徐阿舍硬筆楷書體');
-        expect(otFont.names.postScriptName.en).toBe('ArthurHsuKai-Regular');
+        expect(otFont.names.postScriptName.en).toBe('ArthurHsuSkeletonKai-Regular');
         expect(otFont.tables.os2.usWeightClass).toBe(400);
         // Bit 20 (0x100000) = Traditional Chinese Big5 CP950.
         expect(otFont.tables.os2.ulCodePageRange1 & 0x00100000).toBe(0x00100000);
@@ -98,7 +98,7 @@ describe('end-to-end OTF, TTF, and WOFF2 compilation', () => {
         ['TTF', output.fonts.ttf],
       ] as const) {
         const fkFont = fontkit.create(buf) as fontkit.Font;
-        expect(fkFont.postscriptName, `${label} PS name`).toBe('ArthurHsuKai-Regular');
+        expect(fkFont.postscriptName, `${label} PS name`).toBe('ArthurHsuSkeletonKai-Regular');
         expect(fkFont.unitsPerEm).toBe(1000);
         expect(fkFont.ascent).toBe(880);
         expect(fkFont.descent).toBe(-120);
@@ -114,13 +114,13 @@ describe('end-to-end OTF, TTF, and WOFF2 compilation', () => {
       // Verify WOFF2 decompresses back to a valid TTF parseable by fontkit.
       const decompressed = Buffer.from(await wawoff2.decompress(output.fonts.woff2));
       const woffFont = fontkit.create(decompressed) as fontkit.Font;
-      expect(woffFont.postscriptName).toBe('ArthurHsuKai-Regular');
+      expect(woffFont.postscriptName).toBe('ArthurHsuSkeletonKai-Regular');
       expect(woffFont.hasGlyphForCodePoint(0x6c38)).toBe(true);
 
       // Verify files written to disk.
-      expect(fs.existsSync(path.join(outDir, 'ArthurHsuKai-Regular.otf'))).toBe(true);
-      expect(fs.existsSync(path.join(outDir, 'ArthurHsuKai-Regular.ttf'))).toBe(true);
-      expect(fs.existsSync(path.join(outDir, 'ArthurHsuKai-Regular.woff2'))).toBe(true);
+      expect(fs.existsSync(path.join(outDir, 'ArthurHsuSkeletonKai-Regular.otf'))).toBe(true);
+      expect(fs.existsSync(path.join(outDir, 'ArthurHsuSkeletonKai-Regular.ttf'))).toBe(true);
+      expect(fs.existsSync(path.join(outDir, 'ArthurHsuSkeletonKai-Regular.woff2'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'specimen.html'))).toBe(true);
       expect(fs.existsSync(path.join(outDir, 'build-report.json'))).toBe(true);
     } finally {

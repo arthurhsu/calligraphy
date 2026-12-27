@@ -37,7 +37,7 @@ export interface FontGenConfig {
 const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const TOOL_ROOT = path.resolve(MODULE_DIR, '..');
 export const REPO_ROOT = path.resolve(TOOL_ROOT, '..', '..');
-export const DEFAULT_CONFIG_PATH = path.join(TOOL_ROOT, 'config', 'arthurhsukai.json');
+export const DEFAULT_CONFIG_PATH = path.join(TOOL_ROOT, 'config', 'arthurhsuskeletonkai.json');
 export const DEFAULT_DATA_DIR = path.join(REPO_ROOT, 'data');
 export const DEFAULT_OUT_DIR = path.join(TOOL_ROOT, 'dist');
 

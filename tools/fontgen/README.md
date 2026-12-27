@@ -1,8 +1,8 @@
-# Calligraphy Font Generator (`ArthurHsuKai` / 徐阿舍硬筆楷書體)
+# Calligraphy Font Generator (`ArthurHsuSkeletonKai` / 徐阿舍硬筆楷書體)
 
 Standalone TypeScript (Node.js 20+) utility that compiles vectorized `data/{4..9}/*.json`
 characters from `arthurhsu/calligraphy` into installable OpenType (`.otf`), TrueType (`.ttf`),
-and web (`.woff2`) fonts named **徐阿舍硬筆楷書體** (`ArthurHsuKai`).
+and web (`.woff2`) fonts named **徐阿舍硬筆楷書體** (`ArthurHsuSkeletonKai`).
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ npm run generate
 
 ```bash
 npx tsx src/cli.ts build \
-  --config config/arthurhsukai.json \
+  --config config/arthurhsuskeletonkai.json \
   --data ../../data \
   --out dist \
   --stroke-width 16
@@ -48,8 +48,8 @@ npx tsx src/cli.ts build \
 
 ## Outputs (`dist/`)
 
-- `ArthurHsuKai-Regular.otf` — PostScript CFF OpenType font (cubic curves)
-- `ArthurHsuKai-Regular.ttf` — TrueType font (quadratic curves via `cu2qu`)
-- `ArthurHsuKai-Regular.woff2` — Compressed web font
+- `ArthurHsuSkeletonKai-Regular.otf` — PostScript CFF OpenType font (cubic curves)
+- `ArthurHsuSkeletonKai-Regular.ttf` — TrueType font (quadratic curves via `cu2qu`)
+- `ArthurHsuSkeletonKai-Regular.woff2` — Compressed web font
 - `specimen.html` — Interactive waterfall, horizontal + vertical (`直排`) proof sheet
 - `build-report.json` — Coverage counts, skipped character list, and output sizes
